@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Personal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #f4f6f9;
+        }
+
+        h1, h2 {
+            color: #263445;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background: #263f5c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f1f4f8;
+        }
+
+        .tabla {
+            overflow-x: auto;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Registro de Personal</h1>
+        <p>Sistema de consulta de personal registrado.</p>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <h2>Personas registradas</h2>
+
+        <% if (personas.length === 0) { %>
+
+            <p>No hay personas registradas.</p>
+
+        <% } else { %>
+
+            <div class="tabla">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre</th>
+                            <th>Edad</th>
+                            <th>Ciudad</th>
+                            <th>Teléfono</th>
+                            <th>Sexo</th>
+                            <th>Email</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Salario</th>
+                            <th>Profesión</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% personas.forEach(p => { %>
+                            <tr>
+                                <td><%= p.codigo %></td>
+                                <td><%= p.nombre %></td>
+                                <td><%= p.edad %></td>
+                                <td><%= p.ciudad %></td>
+                                <td><%= p.telefono %></td>
+                                <td><%= p.sexo %></td>
+                                <td><%= p.email %></td>
+                                <td><%= p.fechanac %></td>
+                                <td><%= p.salario %></td>
+                                <td><%= p.profesion %></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+        <% } %>
+
+    </div>
+
+</body>
+</html>
